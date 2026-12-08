@@ -1,32 +1,15 @@
-// ============================================
-// 📌 CONSULT BOOKING CALENDAR
-// Paste your scheduling link below to turn this on.
-// Works with Calendly (https://calendly.com/your-name/consult)
-// or Cal.com (https://cal.com/your-name/consult).
-// Leave it empty and the section stays hidden.
-// ============================================
-export const CONSULT_BOOKING_URL: string = "https://cal.com/t-the-pharaoh"
+"use client"
 
-// Adds each provider's embed settings so the calendar
-// matches the site's dark and gold colors
-const getEmbedUrl = (link: string) => {
-  const url = new URL(link)
+import { useState } from "react"
 
-  if (url.hostname.endsWith("calendly.com")) {
-    url.searchParams.set("hide_gdpr_banner", "1")
-    url.searchParams.set("background_color", "111116")
-    url.searchParams.set("text_color", "ffffff")
-    url.searchParams.set("primary_color", "e5b868")
-  } else if (url.hostname.endsWith("cal.com")) {
-    url.searchParams.set("embed", "true")
-    url.searchParams.set("theme", "dark")
-  }
+import { consultOptions as CONSULT_OPTIONS, getEmbedUrl } from "@/data/booking"
 
-  return url.toString()
-}
+// Calendar links live in src/data/booking.ts
 
 export default function ConsultCalendar() {
-  if (!CONSULT_BOOKING_URL) return null
+  const [picked, setPicked] = useState(0)
+  if (CONSULT_OPTIONS.length === 0) return null
+  const current = CONSULT_OPTIONS[picked] ?? CONSULT_OPTIONS[0]
 
   return (
     <section id="consult" className="mb-16 scroll-mt-28">
@@ -39,17 +22,39 @@ export default function ConsultCalendar() {
           Book A Call
         </h2>
         <p className="text-white/60 text-lg max-w-xl mx-auto">
-          Pick an open time below to talk through your project.
+          Free video call, right in your browser. Pick a length, then an open time.
         </p>
       </div>
+
+      {CONSULT_OPTIONS.length > 1 && (
+        <div className="flex flex-wrap justify-center gap-3 mb-6" role="tablist" aria-label="Call length">
+          {CONSULT_OPTIONS.map((opt, i) => (
+            <button
+              key={opt.url}
+              type="button"
+              role="tab"
+              aria-selected={i === picked}
+              onClick={() => setPicked(i)}
+              className={
+                i === picked
+                  ? "px-6 py-2 rounded-full bg-[#E5B868] text-black font-bold"
+                  : "px-6 py-2 rounded-full border border-[#E5B868]/50 text-[#E5B868] hover:bg-[#E5B868]/10"
+              }
+            >
+              {opt.label} · {opt.length}
+            </button>
+          ))}
+        </div>
+      )}
 
       <div className="bg-black/40 backdrop-blur-md rounded-2xl
                       border border-[#E5B868]/20 overflow-hidden
                       shadow-2xl">
         <iframe
-          src={getEmbedUrl(CONSULT_BOOKING_URL)}
-          title="Book a consultation with T The Pharaoh"
-          className="w-full h-[700px] md:h-[680px]"
+          key={current.url}
+          src={getEmbedUrl(current.url)}
+          title={`Book a ${current.length} ${current.label} with T The Pharaoh`}
+          className="w-full h-[1050px] sm:h-[820px] lg:h-[720px]"
           loading="lazy"
         />
       </div>
@@ -57,7 +62,7 @@ export default function ConsultCalendar() {
       <p className="text-center text-white/40 text-sm mt-4">
         Calendar not loading?{" "}
         <a
-          href={CONSULT_BOOKING_URL}
+          href={current.url}
           target="_blank"
           rel="noopener noreferrer"
           className="text-[#E5B868] hover:underline"

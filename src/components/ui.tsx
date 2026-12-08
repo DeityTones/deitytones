@@ -86,7 +86,7 @@ export function CtaRow({
   text?: string
 }) {
   const call = (
-    <Link key="call" href="/contact" className={lead === "call" ? primaryBtn : secondaryBtn}>
+    <Link key="call" href="/contact#consult" className={lead === "call" ? primaryBtn : secondaryBtn}>
       Book a Call →
     </Link>
   )

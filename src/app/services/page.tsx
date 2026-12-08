@@ -123,7 +123,7 @@ export default function ServicesPage() {
               <p className="text-[#E5B868] font-bold text-2xl mt-6">{pkg.price}</p>
               <p className="text-white/50 text-sm mb-6">Deposit: {pkg.deposit}</p>
               <Link
-                href={pkg.cta === "quote" ? "/contact?type=quote" : "/contact"}
+                href={pkg.cta === "quote" ? "/contact?type=quote" : "/contact#consult"}
                 className="text-center px-8 py-3 rounded-full bg-[#E5B868] text-black font-bold hover:scale-105 transition-transform duration-200"
               >
                 {pkg.cta === "quote" ? "Get a Quote →" : "Book a Call →"}

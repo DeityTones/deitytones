@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import { CONSULT_BOOKING_URL } from "@/components/ConsultCalendar"
+import { sessionBookingUrl } from "@/data/booking"
 import { getStripe } from "@/lib/stripe"
 import { findTemplate, money } from "@/lib/pricing"
 
@@ -60,16 +60,17 @@ export default async function SuccessPage({ searchParams }: { searchParams: Prom
     )
   } else {
     const balance = Number(meta.balance_cents ?? 0)
+    const sessionLink = sessionBookingUrl(session.customer_details?.name, session.customer_details?.email)
     body = (
       <>
         <p>Thank you! Your payment is confirmed and your receipt is on its way to {session.customer_details?.email ?? "your email"}.</p>
         {balance > 0 && (
           <p>The remaining {money(balance)} will be sent as a Stripe invoice before your final files are delivered.</p>
         )}
-        {CONSULT_BOOKING_URL && (
+        {sessionLink && (
           <>
             <p>Next, pick a time for your session:</p>
-            <a href={CONSULT_BOOKING_URL} target="_blank" rel="noopener noreferrer" className={gold}>Pick a Session Time</a>
+            <a href={sessionLink} target="_blank" rel="noopener noreferrer" className={gold}>Pick a Session Time</a>
           </>
         )}
       </>

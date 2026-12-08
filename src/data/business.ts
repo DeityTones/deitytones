@@ -37,7 +37,7 @@ export const business = {
   retainerNoticeDays: "[__]",
   lateFee: "", // e.g. "a late fee of $25 after 7 days". Leave "" to hide.
   replyDays: "1–2",
-  sessionLocation: "video call: the FaceTime link in your calendar invite, or Google Meet or Zoom if you prefer",
+  sessionLocation: "video call: the Cal Video link in your calendar invite (it opens in your browser, no app needed)",
 
   // Reels: set to true if you post reels to clients' accounts
   postsReels: false,

@@ -167,7 +167,7 @@ export default function HomePage() {
 
           {/* CTA Buttons */}
           <div className="flex flex-col sm:flex-row gap-4 justify-center mt-16">
-            <Link href="/contact" className={primaryBtn}>
+            <Link href="/contact#consult" className={primaryBtn}>
               Book a Call →
             </Link>
             <Link href="/services" className={secondaryBtn}>
