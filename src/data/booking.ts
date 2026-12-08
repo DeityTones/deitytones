@@ -14,23 +14,8 @@ export const consultOptions: { label: string; length: string; url: string }[] = 
 
 export const clientSessionUrl: string = "https://cal.com/deity-tones-llc/client-session"
 
-// Adds each provider's embed settings so the calendar matches the site's dark look
-export const getEmbedUrl = (link: string) => {
-  const url = new URL(link)
-
-  if (url.hostname.endsWith("calendly.com")) {
-    url.searchParams.set("hide_gdpr_banner", "1")
-    url.searchParams.set("background_color", "111116")
-    url.searchParams.set("text_color", "ffffff")
-    url.searchParams.set("primary_color", "e5b868")
-  } else if (url.hostname.endsWith("cal.com")) {
-    url.searchParams.set("embed", "true")
-    url.searchParams.set("theme", "dark")
-    url.searchParams.set("layout", "month_view")
-  }
-
-  return url.toString()
-}
+// "https://cal.com/deity-tones-llc/30min" -> "deity-tones-llc/30min" (what Cal.com's embed expects)
+export const calLinkFrom = (link: string) => new URL(link).pathname.replace(/^\/+|\/+$/g, "")
 
 // Booking link for a paid client, with their name and email filled in
 export const sessionBookingUrl = (name?: string | null, email?: string | null) => {
