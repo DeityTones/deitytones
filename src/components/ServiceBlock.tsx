@@ -61,7 +61,7 @@ export default function ServiceBlock({
           </div>
           {children}
           <Link
-            href={cta === "quote" ? "/contact?type=quote" : "/contact"}
+            href={cta === "quote" ? "/contact?type=quote" : "/contact#consult"}
             className="self-start px-8 py-3 rounded-full bg-[#E5B868] text-black font-bold hover:scale-105 transition-transform duration-200"
           >
             {cta === "quote" ? "Get a Quote →" : "Book a Call →"}
