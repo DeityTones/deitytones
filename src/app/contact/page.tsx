@@ -63,6 +63,8 @@ export default function ContactPage() {
   const [sending, setSending] = useState(false)
   const [error, setError] = useState("")
   const [requestType, setRequestType] = useState("Book a call")
+  // When the form appeared, to spot bots that fill it in instantly
+  const [shownAt] = useState(() => Date.now())
 
   // /contact?type=quote opens the form on "Get a quote"
   useEffect(() => {
@@ -74,6 +76,14 @@ export default function ContactPage() {
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     const formData = new FormData(e.currentTarget)
+
+    // Spam check: a person can't fill in this whole form in under 3
+    // seconds, and only bots tick the hidden botcheck box. Show the
+    // normal "Got it" message so the bot learns nothing, but send nothing.
+    if (Date.now() - shownAt < 3000 || formData.get("botcheck")) {
+      setSubmitted(true)
+      return
+    }
 
     // At least one service must be picked
     const picked = formData.getAll("services")
@@ -222,17 +232,17 @@ export default function ContactPage() {
 
                     <div>
                       <label htmlFor="name" className={labelClass}>Name *</label>
-                      <input id="name" type="text" name="name" required autoComplete="name" className={inputClass} placeholder="Your name" />
+                      <input id="name" type="text" name="name" required maxLength={100} autoComplete="name" className={inputClass} placeholder="Your name" />
                     </div>
 
                     <div>
                       <label htmlFor="email" className={labelClass}>Email *</label>
-                      <input id="email" type="email" name="email" required autoComplete="email" className={inputClass} placeholder="you@email.com" />
+                      <input id="email" type="email" name="email" required maxLength={200} autoComplete="email" className={inputClass} placeholder="you@email.com" />
                     </div>
 
                     <div>
                       <label htmlFor="phone" className={labelClass}>Phone</label>
-                      <input id="phone" type="tel" name="phone" autoComplete="tel" className={inputClass} placeholder="(optional)" />
+                      <input id="phone" type="tel" name="phone" maxLength={30} autoComplete="tel" className={inputClass} placeholder="(optional)" />
                     </div>
 
                     <Select name="role" label="I am a…" options={roles} required />
@@ -249,6 +259,7 @@ export default function ContactPage() {
                         id="message"
                         name="message"
                         rows={4}
+                        maxLength={3000}
                         className={inputClass}
                         placeholder="Release dates, tour dates, links"
                       />
